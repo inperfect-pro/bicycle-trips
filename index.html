@@ -157,6 +157,39 @@ main,footer,#viewer{overflow-wrap:anywhere}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
 
+/* Pomóż mi wybrać */
+.choose{padding-top:clamp(40px,4.6vw,72px)}
+.choosebox{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,4vw,60px);background:var(--pale);border:1px solid var(--rule);border-radius:18px;padding:clamp(20px,3vw,44px);margin-top:24px}
+.choose h2{max-width:14ch}
+.choose .lede{color:#425a56;margin-top:12px;max-width:46ch}
+.asks{display:grid;gap:20px;margin-top:26px}
+.ask>span,.ask>label{display:block;font-weight:700;font-size:.95rem;margin-bottom:8px}
+.ask select{appearance:none;width:100%;max-width:320px;min-height:44px;background:white url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23132c2c' stroke-width='1.8'/%3E%3C/svg%3E") right 13px center no-repeat;padding:10px 38px 10px 14px;border:1px solid var(--rule);border-radius:8px;font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:white;border:1px solid var(--rule);border-radius:9px;padding:4px;width:fit-content;max-width:100%}
+.seg button{min-height:40px;padding:8px 13px;border-radius:6px;font-size:.92rem;font-weight:600;color:var(--muted);text-align:center}
+.seg button:hover{color:var(--green)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:white}
+.ask input[type=range]{width:100%;max-width:320px;accent-color:var(--green);margin:0}
+.ask output{font-variant-numeric:tabular-nums;color:var(--green);font-weight:700;margin-left:6px}
+#rank{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:r}
+#rank li{counter-increment:r}
+#rank a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;align-items:center;background:white;border:1px solid #dbe5dd;border-radius:12px;padding:14px 18px;text-decoration:none;transition:transform .2s,border-color .2s}
+#rank a:hover{transform:translateX(4px);border-color:var(--green);color:inherit}
+#rank a:before{content:counter(r);grid-row:span 2;font-weight:800;font-size:1.6rem;color:var(--green);width:1.4em;font-variant-numeric:tabular-nums}
+#rank li:first-child a{background:var(--ink);color:white;border-color:var(--ink)}
+#rank li:first-child a:before{color:var(--lime)}
+#rank li:first-child .why{color:#cfe0da}
+#rank strong{font-size:1.2rem;letter-spacing:-.02em}
+#rank .score{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+#rank .why{grid-column:2 / span 2;font-size:.9rem;line-height:1.45;color:var(--muted)}
+.meter{grid-column:2 / span 2;height:5px;border-radius:3px;background:#e3ebe5;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--green);border-radius:3px}
+#rank li:first-child .meter{background:#ffffff26}
+#rank li:first-child .meter i{background:var(--lime)}
+.guess{font-size:.86rem;color:var(--muted);margin-top:14px}
+@media(max-width:880px){.choosebox{grid-template-columns:minmax(0,1fr)}.choose h2{max-width:none}}
+#rank strong{overflow-wrap:normal;min-width:0}
+@media(max-width:570px){.choosebox{padding:18px 14px}#rank a{padding:12px 14px;gap:4px 10px}.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.seg button{padding:6px 4px;font-size:.84rem;line-height:1.2}.fitword{display:none}}
 .mobiletip{display:none}.daypick{display:none}@media(max-width:880px){.mobiletip{display:block;margin-bottom:10px}.daypick{display:block;margin-top:12px;color:var(--green);font-weight:bold;font-size:.92rem}}
 </style>
 <!-- Roboto 2.137. Copyright 2011 Google Inc. All Rights Reserved.
@@ -373,7 +406,7 @@ The original font tables are packaged as WOFF for offline use.
 <header id="start">
 <div class="photo"></div>
 <nav class="wrap"><a class="brand" href="#start" aria-label="Lekka Szosa, początek strony"><svg viewBox="0 0 52 38" width="48" height="36" fill="currentColor" aria-hidden="true"><path d="M1 30 18 5h9L10 30zM14 30 31 5h9L23 30zM27 30l6-9h17l-6 9z"/></svg>Lekka<span>Szosa</span></a>
-<div class="menu"><a href="#kierunki">Kierunki</a><a href="#plan">Plan tygodnia</a><a href="#budzet">Koszty</a><a href="#instrukcja">Import GPX</a></div>
+<div class="menu"><a href="#wybor">Pomóż wybrać</a><a href="#kierunki">Kierunki</a><a href="#plan">Plan tygodnia</a><a href="#budzet">Koszty</a><a href="#instrukcja">Import GPX</a></div>
 <a class="button bright" data-file="Lekka-Szosa-GPX.zip" href="trasy/Lekka-Szosa-GPX.zip" download><span class="ic" data-i="save"></span>Wszystkie GPX</a></nav>
 <div class="wrap hero">
 <div class="tag"><i></i>PRZEWODNIK SZOSOWY</div>
@@ -385,6 +418,24 @@ The original font tables are packaged as WOFF for offline use.
 </header>
 <main>
 <noscript><div class="wrap pick"><h2>Otwórz przewodnik w przeglądarce</h2><p>Do wyboru etapu, wyświetlenia przebiegu i pobrania plików potrzebna jest obsługa JavaScript. Pobierz ten plik HTML na urządzenie i otwórz go w przeglądarce. Wszystkie trasy są też dostępne w osobnym archiwum Lekka-Szosa-GPX.zip.</p></div></noscript>
+<section class="wrap choose" id="wybor" aria-labelledby="choose-title">
+<div class="choosebox">
+<div>
+<p class="eyebrow">POMÓŻ MI WYBRAĆ</p><h2 id="choose-title">Który tydzień pasuje do Ciebie?</h2>
+<p class="lede">Odpowiedz na cztery pytania, a ułożę pięć kierunków od najlepiej dopasowanego.</p>
+<div class="asks">
+<div class="ask"><label for="q-month">Kiedy jedziesz?</label><select id="q-month"></select></div>
+<div class="ask"><span id="q-up-label">Ile wspinania?</span><div class="seg" role="group" aria-labelledby="q-up-label" data-q="up"><button type="button" data-v="flat">Jak najpłaściej</button><button type="button" data-v="some">Trochę pagórków</button><button type="button" data-v="hills">Lubię podjazdy</button></div></div>
+<div class="ask"><label for="q-budget">Budżet na osobę<output id="q-budget-out" for="q-budget"></output></label><input type="range" id="q-budget" min="2500" max="8000" step="250"></div>
+<div class="ask"><span id="q-go-label">Jak chcesz dojechać?</span><div class="seg" role="group" aria-labelledby="q-go-label" data-q="go"><button type="button" data-v="fly">Samolotem</button><button type="button" data-v="drive">Własnym autem</button><button type="button" data-v="any">Obojętnie</button></div></div>
+</div>
+</div>
+<div>
+<ol id="rank" aria-live="polite"></ol>
+<p class="guess">Ocena pogody w danym miesiącu to mój szacunek na podstawie typowego klimatu regionu, a nie prognoza. Budżet porównuję z widełkami z kosztorysu każdego kierunku.</p>
+</div>
+</div>
+</section>
 <section class="wrap pick" id="kierunki">
 <div class="row"><div><p class="eyebrow">JEDNA BAZA NA SZEŚĆ NOCY</p><h2>Dokąd jedziesz?</h2></div><div class="sort"><label for="order">Sortuj</label><select id="order"><option value="base">Domyślnie</option><option value="up">Najmniej podjazdów</option><option value="cost">Najniższy koszt</option><option value="km">Najdłuższy tydzień</option></select></div></div>
 <div id="cards"></div>
@@ -1058,6 +1109,41 @@ document.addEventListener('click',ev=>{
 window.addEventListener('hashchange',readUrl);
 $('#order').onchange=cards;
 $('#credits').innerHTML=CREDITS.map(c=>`<p>${url(c.link,c.alt)} · ${c.author} · ${url(c.licenseUrl,c.license)}</p>`).join('')+'<p class="small">Zdjęcia pokazują regiony wyjazdów. Kadr w nagłówku pochodzi z okolic Walencji. Zdjęcia etapów pochodzą z Wikimedia Commons i wymagają połączenia z internetem. Miniatury są kadrowane. Po powiększeniu zdjęcia zobaczysz pełny kadr, autora, źródło i licencję.</p>';
+// Pomóż mi wybrać: prosty ranking kierunków. Oceny miesięcy (0–3) to szacunek klimatu, nie dane z pomiarów.
+const MONTHS=['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'];
+const IN_MONTH=['w styczniu','w lutym','w marcu','w kwietniu','w maju','w czerwcu','w lipcu','w sierpniu','we wrześniu','w październiku','w listopadzie','w grudniu'];
+const FIT={m:[1,2,3,3,3,2,1,1,3,3,2,1],c:[2,2,3,3,3,1,0,0,2,3,3,2],i:[0,0,1,2,3,3,2,2,3,2,1,0],n:[0,0,1,2,3,3,3,3,2,1,0,0],a:[0,0,1,2,3,3,2,2,3,2,0,0]};
+const DRIVE={m:false,c:false,i:false,n:false,a:true};
+const ask={month:4,up:'some',budget:5000,go:'any'};
+function scoreTrip(t){
+ const m=ask.month,fit=FIT[t.id][m],day=t.up/5,lo=t.total[0]*4.3,hi=t.total[1]*4.3,b=ask.budget,car=DRIVE[t.id];
+ const sMonth=fit/3;
+ const sUp=ask.up==='flat'?Math.max(0,1-day/600):ask.up==='hills'?Math.max(.2,Math.min(1,day/500)):day>300?Math.max(.3,1-(day-300)/400):day<100?.85:1;
+ const sBudget=b>=hi?1:b>=lo?.4+.6*(b-lo)/(hi-lo):Math.max(0,.4-(lo-b)/2500);
+ const sGo=ask.go==='any'?1:ask.go==='drive'?(car?1:.15):(car?.3:t.id==='c'?.9:1);
+ const score=Math.round((sMonth+sUp+sBudget+sGo)/4*100);
+ const hot=m>=5&&m<=7, when=IN_MONTH[m];
+ const pro=[],con=[];
+ if(fit===3)pro.push(`${MONTHS[m].toLowerCase()} to jeden z najlepszych terminów`);else if(fit===2)pro.push(`${when} da się jechać`);else con.push(hot?`${when} bywa tu upalnie i tłoczno`:`${when} chłodno, krótki dzień i część hoteli poza sezonem`);
+ const upTxt=`średnio +${num(Math.round(day/5)*5)} m dziennie`;
+ if(sUp>=.8)pro.push(upTxt+(day<100?', prawie płasko':day>400?', sporo wspinania':''));else if(sUp<.5)con.push(upTxt+(ask.up==='hills'?', mało wspinania':', najwięcej z pięciu'));
+ const rng=range(t.total,'PLN',true);
+ if(sBudget===1)pro.push(`${rng} mieści się w budżecie`);else if(sBudget>=.4)con.push(`${rng}, górna granica powyżej budżetu`);else con.push(`${rng}, ponad budżet`);
+ if(ask.go!=='any'){if(sGo>=.9)pro.push(car?'własnym autem z Polski':t.id==='c'?'lot, a na miejscu auto':'lot z Krakowa');else con.unshift(car?'plan zakłada dojazd autem, nie lot':'plan zakłada lot, nie auto')}
+ return{t,score,why:[...pro.slice(0,2),...con.slice(0,3-Math.min(pro.length,2))].join(' · ')};
+}
+function rank(){
+ const list=TRIPS.map(scoreTrip).sort((a,b)=>b.score-a.score);
+ $('#rank').innerHTML=list.map(({t,score,why})=>`<li><a href="#plan-${t.id}" data-place="${t.id}"><strong>${t.title}</strong><span class="score">${score}%<span class="fitword"> dopasowania</span></span><span class="meter" aria-hidden="true"><i style="width:${score}%"></i></span><span class="why">${why.charAt(0).toUpperCase()+why.slice(1)}.</span></a></li>`).join('');
+ $('#q-budget-out').textContent='do '+num(ask.budget)+'\u00a0zł';
+ document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ask[g.dataset.q])));
+}
+$('#q-month').innerHTML=MONTHS.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
+$('#q-month').value=ask.month;$('#q-budget').value=ask.budget;
+$('#q-month').onchange=e=>{ask.month=+e.target.value;rank()};
+$('#q-budget').oninput=e=>{ask.budget=+e.target.value;rank()};
+document.querySelectorAll('.seg').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(b){ask[g.dataset.q]=b.dataset.v;rank()}});
+rank();
 cards();readUrl();drawIcons();
 </script>
 </body></html>
